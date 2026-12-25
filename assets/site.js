@@ -27,6 +27,7 @@
     $all('[data-modal]', wrap).forEach(function (m) { m.hidden = m.getAttribute('data-modal') !== String(n); });
     document.getElementById('product-dialog').setAttribute('aria-label', MODAL_LABELS[n] || '');
     wrap.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
     var close = wrap.querySelector('[data-close]'); if (close) close.focus();
   }
   function openInfo(key) {
@@ -36,12 +37,14 @@
     document.getElementById('info-dialog').setAttribute('aria-label', INFO[key] || '');
     if (key === 'feedback') resetFeedback();
     wrap.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
     var close = wrap.querySelector('[data-close]'); if (close) close.focus();
   }
   function closeAll() {
     var a = document.getElementById('product-modal'), b = document.getElementById('info-modal');
     var was = !a.hidden || !b.hidden;
     a.hidden = true; b.hidden = true;
+    document.documentElement.style.overflow = '';
     if (was && lastFocus && lastFocus.focus) lastFocus.focus();
   }
 

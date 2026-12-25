@@ -287,3 +287,8 @@ html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}
 [style*="hyphens: auto"]{-webkit-hyphens:manual!important;hyphens:manual!important}
 .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#0C1EDF;color:#fff;padding:10px 14px}
 .skip-link:focus{left:12px;top:12px}
+/* Pop-ups on phones: keep the window inside the screen and the close button always visible */
+[data-overlay]{padding:12px!important}
+@media (min-width:700px){[data-overlay]{padding:24px!important}}
+#product-dialog,#info-dialog{max-height:100%!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#product-dialog>[data-close],#info-dialog>[data-close]{position:sticky!important;top:0!important;float:right;margin:-12px -12px -44px 0;z-index:5;background:#FFFFFF!important;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.18);color:#0C1EDF!important}
